@@ -1,3 +1,1 @@
-export class Fibonacci {
-
-}
+export class Fibonacci {}
