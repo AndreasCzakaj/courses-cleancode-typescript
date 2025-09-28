@@ -1,5 +1,6 @@
 import {describe, it, expect, beforeEach} from 'vitest'
 import {
+  createHero,
   getHero,
   getPower,
   PowerUsageContext,
@@ -24,18 +25,10 @@ describe('SwitchTest 2', () => {
     ['Storm', 'pust, pust'],
     ['Cyclops', 'pew, pew'],
   ])('should yield %s for input %s', (heroName: string, expected: string) => {
-    expect(getPower(heroName)).toEqual(expected)
-  })
-
-  it.each([
-    ['', 'wait and bleed'],
-    ['unknown', 'wait and bleed'],
-    ['Storm', 'pust, pust'],
-    ['Cyclops', 'pew, pew'],
-  ])('should yield %s for input %s', (heroName: string, expected: string) => {
     const collector: PowerUsageContext[] = []
     const powerConsumer = (context: PowerUsageContext) => collector.push(context)
-    usePower(heroName, powerConsumer)
+    const hero = createHero(heroName)
+    hero.usePower(powerConsumer)
     expect(collector).toEqual([{power: expected}])
   })
 })
