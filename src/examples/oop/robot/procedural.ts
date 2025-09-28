@@ -1,6 +1,5 @@
-import {Position} from "@src/examples/oop/robot/shared";
-import {au} from "vitest/dist/chunks/reporters.nr4dxCkA";
-
+import {Position} from '@src/examples/oop/robot/shared'
+import {au} from 'vitest/dist/chunks/reporters.nr4dxCkA'
 
 interface AutomatonDto {
   started: boolean
@@ -8,15 +7,13 @@ interface AutomatonDto {
   battery: number
 }
 
-abstract class AutomatonDtoBase implements AutomatonDto{
+abstract class AutomatonDtoBase implements AutomatonDto {
   started = false
   currentPosition?: Position = undefined
   battery: number = 0
 }
 
-class RobotDto extends AutomatonDtoBase {
-
-}
+class RobotDto extends AutomatonDtoBase {}
 class DroneDto extends AutomatonDtoBase {
   cameraStream: any = undefined
 }
@@ -32,14 +29,14 @@ class Controller {
     const automaton = this.automaton
     if (!automaton.started) {
       if (automaton instanceof DroneDto) {
-        if (automaton.battery  > 4500) {
+        if (automaton.battery > 4500) {
           automaton.cameraStream = []
           automaton.started = true
         }
       }
 
       if (automaton instanceof RobotDto) {
-        if (automaton.battery  > 3500) {
+        if (automaton.battery > 3500) {
           automaton.started = true
         }
       }
@@ -54,11 +51,9 @@ class Controller {
     const automaton = this.automaton
     if (!automaton.started) {
       if (automaton instanceof DroneDto) {
-
       }
 
       if (automaton instanceof RobotDto) {
-
       }
     }
   }
@@ -67,8 +62,6 @@ class Controller {
   findSarahConnor() {
     const automaton = this.automaton
     if (automaton instanceof RobotDto) {
-
     }
-
   }
 }

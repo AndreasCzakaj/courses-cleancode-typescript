@@ -1,4 +1,4 @@
-import {Position, Vector} from "@src/examples/oop/robot/shared";
+import {Position, Vector} from '@src/examples/oop/robot/shared'
 
 interface Automaton {
   move(v: Vector, movementListener: MovementListener): void
@@ -14,9 +14,8 @@ class MovementListener {
   onCompleted(newPosition: Position) {}
 }
 
-
 class Robot implements Automaton {
-  constructor(private initialPosition: Position ) {
+  constructor(private initialPosition: Position) {
     this.currentPosition = initialPosition
   }
 
@@ -44,18 +43,13 @@ class Robot implements Automaton {
 }
 
 class Drone implements Automaton {
-  constructor(private initialPosition: Position ) {
-  }
+  constructor(private initialPosition: Position) {}
 
+  move(v: Vector, movementListener: MovementListener): void {}
 
-  move(v: Vector, movementListener: MovementListener): void {
-  }
+  startup(): void {}
 
-  startup(): void {
-  }
-
-  shutdown(): void {
-  }
+  shutdown(): void {}
 }
 
 /*class Staubsauger implements Automaton {
@@ -74,8 +68,7 @@ class Drone implements Automaton {
 }*/
 
 class Client1 {
-  constructor(private automaton: Automaton) {
-  }
+  constructor(private automaton: Automaton) {}
 
   doStuff() {
     const automaton = this.automaton
@@ -85,14 +78,15 @@ class Client1 {
     automaton.startup()
     automaton.move(
       {x: 2, y: 7, z: 1},
-      {onCompleted(newPosition: Position) {
-        console.log("I liked to move it, move it")
-      }}
-  )
+      {
+        onCompleted(newPosition: Position) {
+          console.log('I liked to move it, move it')
+        },
+      },
+    )
     automaton.shutdown()
 
     // But adding a new method to the interface
     // will break all existing impl classes (find Sarah Connor)
   }
 }
-
