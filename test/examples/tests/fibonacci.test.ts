@@ -1,4 +1,8 @@
-import {Fibonacci} from '@src/examples/tests/fibonacci'
+import {
+  Fibonacci,
+  FibonacciLoopImpl,
+  FibonacciRecursiveImpl,
+} from '@src/examples/tests/fibonacci'
 
 export const fibonacciTest = (name: string, fibonacci: Fibonacci) =>
   describe(`fibonacci test using implementation ${name}"`, () => {
@@ -13,32 +17,22 @@ export const fibonacciTest = (name: string, fibonacci: Fibonacci) =>
       expect(actual).toBe(0)
     })
 
-    it.todo('should throw an Error for null index')
-    it.todo('should throw an Error for undefined index')
-    it.todo('should throw an Error for index < 0')
-    it.todo('should throw an Error for index > 46')
-
-    it.todo('should yield 1 for index 1')
-    it.todo('should yield 1 for index 2')
-    it.todo('should yield 2 for index 3')
-    it.todo('should yield 5 for index 5')
-    it.todo('should yield 13 for index 7')
-    it.todo('should yield 4_181 for index 19')
-    it.todo('should yield 832_040 for index 30')
-
-    /*test.each`
+    test.each`
       input        | expected
-      ${undefined} | ${"index must not be undefined"}
-      ${-1}        | ${"index must not be negative"}
+      ${null}      | ${'index must not be null'}
+      ${undefined} | ${'index must not be undefined'}
+      ${-1}        | ${'index must not be negative'}
+      ${47}        | ${'index must not be larger than 46'}
+      ${NaN}       | ${'index must not be NaN'}
     `(
-      "should throw error with message $expected for input $input",
-      ({ input, expected }) => {
+      'should throw error with message $expected for input $input',
+      ({input, expected}) => {
         const action = () => fibonacci.calculate(input)
         expect(action).toThrow(new Error(expected))
-      }
-    )*/
+      },
+    )
 
-    /* test.each`
+    test.each`
       index | expected   | reason
       ${0}  | ${0}       | ${''}
       ${1}  | ${1}       | ${'Black'}
@@ -53,14 +47,14 @@ export const fibonacciTest = (name: string, fibonacci: Fibonacci) =>
     `('should yield $expected for index $index', ({index, expected}) => {
       const actual = fibonacci.calculate(index)
       expect(actual).toBe(expected)
-    }) */
+    })
     //https://de.wikipedia.org/wiki/Lateralus_(Lied)#Mathematischer_Aufbau
 
-    /*it.skip("should show which impl is slow af", () => {
-      expect(fibonacci.calc(46)).toBe(1_836_311_903)
-    })*/
+    it.skip('should show which impl is slow af', () => {
+      expect(fibonacci.calculate(46)).toBe(1_836_311_903)
+    })
 
-    /*  it.each([
+    it.each([
       {index: 0, expected: 0},
       {index: 1, expected: 1},
       {index: 2, expected: 1},
@@ -95,9 +89,10 @@ export const fibonacciTest = (name: string, fibonacci: Fibonacci) =>
         const actual = fibonacci.calculate(index)
         expect(actual).toBe(expected)
       },
-    ) */
+    )
   })
 
-describe('Fibonacci 1st implementation', () => {
-  fibonacciTest('1st impl', new Fibonacci())
+describe('Fibonacci', () => {
+  fibonacciTest('1st impl', new FibonacciRecursiveImpl())
+  fibonacciTest('2nd impl', new FibonacciLoopImpl())
 })
