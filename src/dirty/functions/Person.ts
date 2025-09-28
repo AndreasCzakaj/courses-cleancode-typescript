@@ -12,17 +12,17 @@ export class PersonBuilder {
     return this;
   }
 
-  name(name: string): PersonBuilder {
+  name(name: string): this {
     this.data.name = name;
     return this;
   }
 
-  age(age: number): PersonBuilder {
+  age(age: number): this {
     this.data.age = age;
     return this;
   }
 
-  email(email: string): PersonBuilder {
+  email(email: string): this {
     this.data.email = email;
     return this;
   }
