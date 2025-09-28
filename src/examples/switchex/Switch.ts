@@ -1,11 +1,31 @@
-export class Switch {
-  powerToHeroMap: Record<string, string> = {
-    "wind": "Storm",
-    "laser": "Cyclops",
-    "DEFAULT": "Aquaman"
-  };
+const powerToHeroMap: Record<string, string> = {
+  wind: 'Storm',
+  laser: 'Cyclops',
+  DEFAULT: 'Aquaman',
+}
 
-  getHero(power: string): string {
-    return this.powerToHeroMap[power] ?? this.powerToHeroMap["DEFAULT"];
-  }
+export function getHero(power: string): string {
+  return powerToHeroMap[power] ?? powerToHeroMap['DEFAULT']
+}
+
+const heroToPowerMap: Record<string, string> = {
+  Storm: 'pust, pust',
+  Cyclops: 'pew, pew',
+  DEFAULT: 'wait and bleed',
+}
+
+export function getPower(heroName: string): string {
+  return heroToPowerMap[heroName] ?? heroToPowerMap['DEFAULT']
+}
+
+export function usePower(
+  heroName: string,
+  powerConsumer: (PowerUsageContext: PowerUsageContext) => void,
+): void {
+  const power = getPower(heroName)
+  powerConsumer({power})
+}
+
+export type PowerUsageContext = {
+  power: string
 }
